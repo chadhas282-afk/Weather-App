@@ -22,8 +22,8 @@ async function checkWeather(city) {
         weatherIcon.src = "clear.png";
     } else if (code <= 3) {
         weatherIcon.src = "clouds.png";}
-    else if (code <= 6) {
-        weatherIcon.src = "rain.png";
+    else if (code < 0) {
+        weatherIcon.src = "snow.png";
     }
     else {
         weatherIcon.src = "rain.png";
