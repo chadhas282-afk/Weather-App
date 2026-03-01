@@ -1,37 +1,33 @@
-const apikey = "7fcd1d4518c1f72c33e6710551a489ab";
-const apiurl = "https://pro.openweathermap.org/data/2.5/forecast/climate?units=metric&q=";
-
-const searchBox = document.querySelector(".search input");
-const searchBtn = document.querySelector(".search button");
+const searchInput = document.querySelector(".search input");
+const searchButton = document.querySelector(".search button");
 const weatherIcon = document.querySelector(".weather-icon");
+
 async function checkWeather(city) {
-    const response = await fetch(apiurl + city + `&appid=${apikey}`);
-    var data = await response.json();
-    console.log(data);
-    document.querySelector(".city").innerHTML = data.name
-    document.querySelector(".temp").innerHTML = Math.round(data.main.temperature) + "°C"
-    document.querySelector(".humidity").innerHTML = data.main.humidity + "%"
-    document.querySelector(".wind").innerHTML = data.wind.speed + "km/h"
-
-    if (data.weather[0].main == "Clouds") {
-        weatherIcon.src = "images/clouds.png"
+    const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`);
+    const geoData = await geoResponse.json();
+    if (!geoData.results) {
+        document.querySelector(".error").style.display = "block";
+        document.querySelector(".weather").style.display = "none";
+        return;
     }
-    else if (data.weather[0].main == "Clear") {
-        weatherIcon.src = "images/clear.png"
+    const location = geoData.results[0];
+    const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`);
+    const weatherData = await weatherResponse.json();
+    document.querySelector(".city").innerHTML = location.name;
+    document.querySelector(".temp").innerHTML = Math.round(weatherData.current.temperature_2m) + "°C";
+    document.querySelector(".humidity").innerHTML = weatherData.current.relative_humidity_2m + "%";
+    document.querySelector(".wind").innerHTML = Math.round(weatherData.current.wind_speed_10m) + " km/h";
+    const code = weatherData.current.weather_code;
+    if (code === 0) {
+        weatherIcon.src = "images/clear.png";
+    } else if (code <= 3) {
+        weatherIcon.src = "images/clouds.png";
+    } else {
+        weatherIcon.src = "images/rain.png";
     }
-    else if (data.weather[0].main == "Rain") {
-        weatherIcon.src = "images/rain.png"
-    }
-    else if (data.weather[0].main == "Drizzle") {
-        weatherIcon.src = "images/drizzle.png"
-    }
-    else if (data.weather[0].main == "Mist") {
-        weatherIcon.src = "images/mist.png"
-    }
-
     document.querySelector(".weather").style.display = "block";
+    document.querySelector(".error").style.display = "none";
 }
-searchBtn.addEventListener("click", () => {
-    checkWeather(searchBox.value);
-})
-checkWeather();
+searchButton.addEventListener("click", () => {
+    checkWeather(searchInput.value);
+});
