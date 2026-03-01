@@ -110,3 +110,49 @@ body {
     margin-top: 10px;
     display: none;
 }
+
+@media (max-width: 600px) {
+    .card {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    .search input {
+        padding: 10px 15px;
+        height: 50px;
+        font-size: 16px;
+    }
+    .search button {
+        width: 50px;
+        height: 50px;
+    }
+    .weather h1 {
+        font-size: 60px;
+    }
+    .weather h2 {
+        font-size: 35px;
+    }
+    .details {
+        margin-top: 30px;
+        padding: 0;
+        flex-direction: row;
+    }
+    .col img {
+        width: 30px;
+    }
+    .humidity, .wind {
+        font-size: 20px;
+    }
+    .col p {
+        font-size: 14px; 
+    }
+}
+/* @media (max-width: 350px) {
+    .details {
+        flex-direction: column; 
+        gap: 20px;
+    }
+    .col {
+        justify-content: center;
+        width: 100%;
+    }
+} */
