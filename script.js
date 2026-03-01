@@ -21,8 +21,11 @@ async function checkWeather(city) {
     if (code === 0) {
         weatherIcon.src = "clear.png";
     } else if (code <= 3) {
-        weatherIcon.src = "clouds.png";
-    } else {
+        weatherIcon.src = "clouds.png";}
+    else if (code <= 6) {
+        weatherIcon.src = "rain.png";
+    }
+    else {
         weatherIcon.src = "rain.png";
     }
     document.querySelector(".weather").style.display = "block";
