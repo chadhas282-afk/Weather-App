@@ -12,6 +12,22 @@ async function checkWeather(city) {
     document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C"
     document.querySelector(".humidity").innerHTML = data.main.humidity + "%"
     document.querySelector(".wind").innerHTML = data.wind.speed + "km/h"
+
+    if (data.weather[0].main == "Clouds") {
+        document.querySelector(".weather").src = "images/clouds.png"
+    }
+    else if (data.weather[0].main == "Clear") {
+        document.querySelector(".weather").src = "images/clear.png"
+    }
+    else if (data.weather[0].main == "Rain") {
+        document.querySelector(".weather").src = "images/rain.png"
+    }
+    else if (data.weather[0].main == "Drizzle") {
+        document.querySelector(".weather").src = "images/drizzle.png"
+    }
+    else if (data.weather[0].main == "Mist") {
+        document.querySelector(".weather").src = "images/mist.png"
+    }
 }
 searchBtn.addEventListener("click", () => {
     checkWeather(searchBox.value);
