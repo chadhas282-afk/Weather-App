@@ -3,7 +3,7 @@ const apiurl = "https://pro.openweathermap.org/data/2.5/forecast/climate?units=m
 
 const searchBox = document.querySelector(".search input");
 const searchBtn = document.querySelector(".search button");
-
+const weatherIcon = document.querySelector(".weather-icon");
 async function checkWeather(city) {
     const response = await fetch(apiurl + city + `&appid=${apikey}`);
     var data = await response.json();
@@ -14,20 +14,22 @@ async function checkWeather(city) {
     document.querySelector(".wind").innerHTML = data.wind.speed + "km/h"
 
     if (data.weather[0].main == "Clouds") {
-        document.querySelector(".weather").src = "images/clouds.png"
+        weatherIcon.src = "images/clouds.png"
     }
     else if (data.weather[0].main == "Clear") {
-        document.querySelector(".weather").src = "images/clear.png"
+        weatherIcon.src = "images/clear.png"
     }
     else if (data.weather[0].main == "Rain") {
-        document.querySelector(".weather").src = "images/rain.png"
+        weatherIcon.src = "images/rain.png"
     }
     else if (data.weather[0].main == "Drizzle") {
-        document.querySelector(".weather").src = "images/drizzle.png"
+        weatherIcon.src = "images/drizzle.png"
     }
     else if (data.weather[0].main == "Mist") {
-        document.querySelector(".weather").src = "images/mist.png"
+        weatherIcon.src = "images/mist.png"
     }
+
+    document.querySelector(".weather").style.display = "block";
 }
 searchBtn.addEventListener("click", () => {
     checkWeather(searchBox.value);
