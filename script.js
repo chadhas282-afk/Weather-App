@@ -19,11 +19,11 @@ async function checkWeather(city) {
     document.querySelector(".wind").innerHTML = Math.round(weatherData.current.wind_speed_10m) + " km/h";
     const code = weatherData.current.weather_code;
     if (code === 0) {
-        weatherIcon.src = "images/clear.png";
+        weatherIcon.src = "clear.png";
     } else if (code <= 3) {
-        weatherIcon.src = "images/clouds.png";
+        weatherIcon.src = "clouds.png";
     } else {
-        weatherIcon.src = "images/rain.png";
+        weatherIcon.src = "rain.png";
     }
     document.querySelector(".weather").style.display = "block";
     document.querySelector(".error").style.display = "none";
